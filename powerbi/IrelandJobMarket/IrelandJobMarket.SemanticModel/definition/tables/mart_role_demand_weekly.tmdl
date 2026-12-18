@@ -1,0 +1,74 @@
+table mart_role_demand_weekly
+	lineageTag: 1e329341e24cfb33aac3026602045d77
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: week_start
+		summarizeBy: none
+
+	column role_family
+		dataType: string
+		sourceColumn: role_family
+		summarizeBy: none
+
+	column seniority_band
+		dataType: string
+		sourceColumn: seniority_band
+		summarizeBy: none
+
+	column postings
+		dataType: int64
+		formatString: 0
+		sourceColumn: postings
+		summarizeBy: none
+
+	measure 'Weekly Postings' = SUM(mart_role_demand_weekly[postings])
+		formatString: #,0
+
+	partition mart_role_demand_weekly = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [week_start = date, role_family = text, seniority_band = text, postings = Int64.Type], {
+				{#date(2026,12,7), "Data Science", "Early career", 1},
+				{#date(2026,7,13), "Other", "Early career", 1},
+				{#date(2026,8,17), "Other", "Experienced / not stated", 2},
+				{#date(2026,9,28), "Other", "Experienced / not stated", 1},
+				{#date(2026,4,6), "Other", "Experienced / not stated", 1},
+				{#date(2026,10,5), "Other", "Early career", 1},
+				{#date(2026,11,9), "Other", "Early career", 3},
+				{#date(2026,11,23), "Other", "Experienced / not stated", 1},
+				{#date(2026,11,2), "Software Engineering", "Early career", 2},
+				{#date(2026,10,12), "Other", "Early career", 5},
+				{#date(2026,1,19), "Other", "Early career", 1},
+				{#date(2026,10,5), "Other", "Experienced / not stated", 2},
+				{#date(2026,12,14), "Data Science", "Experienced / not stated", 2},
+				{#date(2026,6,8), "Other", "Early career", 1},
+				{#date(2026,9,21), "Other", "Experienced / not stated", 2},
+				{#date(2026,9,28), "Other", "Early career", 2},
+				{#date(2026,11,23), "Other", "Early career", 1},
+				{#date(2026,12,14), "Data Analytics / BI", "Experienced / not stated", 3},
+				{#date(2026,12,7), "Data Analytics / BI", "Experienced / not stated", 2},
+				{#date(2026,5,18), "Other", "Experienced / not stated", 2},
+				{#date(2026,9,7), "Other", "Experienced / not stated", 2},
+				{#date(2026,9,14), "Other", "Early career", 9},
+				{#date(2026,1,26), "Other", "Early career", 1},
+				{#date(2026,9,14), "Software Engineering", "Experienced / not stated", 1},
+				{#date(2026,6,29), "Other", "Early career", 1},
+				{#date(2026,11,2), "Other", "Early career", 2},
+				{#date(2026,10,26), "Other", "Experienced / not stated", 1},
+				{#date(2026,11,16), "Other", "Experienced / not stated", 1},
+				{#date(2026,12,7), "AI/ML Engineering", "Experienced / not stated", 5},
+				{#date(2026,10,26), "Other", "Early career", 1},
+				{#date(2026,12,7), "Software Engineering", "Experienced / not stated", 1},
+				{#date(2026,4,27), "Other", "Experienced / not stated", 1},
+				{#date(2026,8,31), "Other", "Early career", 1},
+				{#date(2026,11,16), "Other", "Early career", 2},
+				{#date(2026,12,14), "Software Engineering", "Experienced / not stated", 1},
+				{#date(2026,9,7), "Other", "Early career", 2},
+				{#date(2026,11,2), "Other", "Experienced / not stated", 1},
+				{#date(2026,9,14), "Other", "Experienced / not stated", 1}
+				})
+			in
+				Source

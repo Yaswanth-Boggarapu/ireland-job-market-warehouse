@@ -1,0 +1,95 @@
+table dim_company
+	lineageTag: 45617a0b930ee45696fdf477b3d9a458
+
+	column company_key
+		dataType: string
+		isHidden
+		sourceColumn: company_key
+		summarizeBy: none
+
+	column company_name
+		dataType: string
+		sourceColumn: company_name
+		summarizeBy: none
+
+	column postings_seen
+		dataType: int64
+		formatString: 0
+		sourceColumn: postings_seen
+		summarizeBy: none
+
+	column first_seen
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: first_seen
+		summarizeBy: none
+
+	column last_seen
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: last_seen
+		summarizeBy: none
+
+	partition dim_company = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [company_key = text, company_name = text, postings_seen = Int64.Type, first_seen = date, last_seen = date], {
+				{"811d6697238feb092ee1332de0558987", "AIB", 1, #date(2026,12,11), #date(2026,12,11)},
+				{"1d295a860209b969f8039724363f3b0f", "Northbridge Service Station Kilmallock Limited", 2, #date(2026,5,19), #date(2026,5,19)},
+				{"f581d745e24ce25c7182b7c05ffed8f6", "Redfaire Ireland Ltd", 2, #date(2026,11,4), #date(2026,11,4)},
+				{"2ff89524d10aa115818e20ab4ac280c7", "Avonmore Electrical Co Ltd", 2, #date(2026,10,13), #date(2026,10,13)},
+				{"00a3fce7ed13a968b8bd405088f6a861", "Linesight", 1, #date(2026,12,7), #date(2026,12,7)},
+				{"875602a7610aa0f55517554148d4b218", "Dun & Bradstreet", 1, #date(2026,12,9), #date(2026,12,9)},
+				{"b4848826d66aaf58a14380348857b130", "(SCS) Shannon Coiled Springs Ltd", 1, #date(2026,1,26), #date(2026,1,26)},
+				{"25e32b35c1cc4e018cfa84e0c2a9a154", "ASM International", 1, #date(2026,11,16), #date(2026,11,16)},
+				{"8684bb6c6ea727adf6f221eda51fd9b0", "Jobgether", 2, #date(2026,12,11), #date(2026,12,14)},
+				{"c949f54f89256189a4b47ea8a9938b8a", "Technological University Dublin", 1, #date(2026,4,8), #date(2026,4,8)},
+				{"905eea1ea1ee938f36fff48cd346d103", "Identity Digital", 1, #date(2026,9,15), #date(2026,9,15)},
+				{"5a2366631510052aea0701de3b022b85", "MBA Engineers", 1, #date(2026,9,21), #date(2026,9,21)},
+				{"58ba57c5cafc5bfe216df80d1cada6ec", "CID Automation", 1, #date(2026,10,5), #date(2026,10,5)},
+				{"cbb29817751ee8645345693caf3a1a24", "ICON Strategic Solutions", 1, #date(2026,12,8), #date(2026,12,8)},
+				{"44769ad2aea97161f74cca5dd270eee9", "KTA", 1, #date(2026,8,20), #date(2026,8,20)},
+				{"764abd8d7edd91fbde0b8f4ec962ec2f", "Sani Ikos Group", 1, #date(2026,9,8), #date(2026,9,8)},
+				{"e484c7843b4d1a4bc3c6c6851cb4ed40", "Logitech", 1, #date(2026,12,8), #date(2026,12,8)},
+				{"c1b10c1b8fd2dee375f4d38570cc6368", "eTeam", 1, #date(2026,12,14), #date(2026,12,14)},
+				{"0125b1658d2a2b73bf79d4c25dea2227", "Trust In SODA", 1, #date(2026,12,11), #date(2026,12,11)},
+				{"3062916fa0e0bc5a3b2c9a177fb0beab", "Ifac", 2, #date(2026,9,11), #date(2026,9,11)},
+				{"3cb463066ba96304bc75e17dd880c432", "Murphy International Ltd", 5, #date(2026,9,16), #date(2026,9,16)},
+				{"f69444878d73ceb8c5bd5356e48b6486", "Flynn Management & Contractor Ltd", 2, #date(2026,9,18), #date(2026,9,18)},
+				{"69e3c6fb782280ef4732cdf59a50546f", "Bright Motor Group", 1, #date(2026,10,29), #date(2026,10,29)},
+				{"01696bc4bb180de0a1a5a973fb41baa8", "Redfaire", 2, #date(2026,11,3), #date(2026,11,3)},
+				{"fabe0e25987f202ba0be1b25d7ab5ded", "WiiGroup", 1, #date(2026,1,22), #date(2026,1,22)},
+				{"34eda260882d84a22d2dc2c2b13ea998", "Resilience Healthcare", 1, #date(2026,4,30), #date(2026,4,30)},
+				{"4543b13ce52df66b1e5dc04ebb53b234", "KTA Limited", 1, #date(2026,8,20), #date(2026,8,20)},
+				{"f54ad119394253fed9899c8835073ffa", "Bloomberg L.P", 1, #date(2026,10,2), #date(2026,10,2)},
+				{"7ef0033aa47c12bce28d92ea491cac50", "Murphy Geospatial, A Woolpert Company", 2, #date(2026,11,17), #date(2026,11,17)},
+				{"e916e8ab2fde9a0cce520fbdfbe22eea", "Collen Construction Ltd", 1, #date(2026,10,12), #date(2026,10,12)},
+				{"2d88b8fc98d4eec84693c04413241568", "OpenText", 1, #date(2026,12,16), #date(2026,12,16)},
+				{"cd95ed8c1e93b47def4e766bdb9cb4ab", "Stantec", 1, #date(2026,9,8), #date(2026,9,8)},
+				{"feaf9d724832fb2d27ac12dde095dbbb", "Lakeland Dairies", 1, #date(2026,6,10), #date(2026,6,10)},
+				{"5aa83e3374b028c6ac8308f3a899aeae", "H W Anderson", 1, #date(2026,10,2), #date(2026,10,2)},
+				{"0766c3d9e88e50ddad6a2f724121eb06", "Nernst Power", 1, #date(2026,11,3), #date(2026,11,3)},
+				{"977be03ce09951f0deb9c1dd21a07ca4", "Perrett Laver", 1, #date(2026,10,15), #date(2026,10,15)},
+				{"7971db687186b402b9591b1840077368", "ABP Ireland", 1, #date(2026,10,6), #date(2026,10,6)},
+				{"4b80550e185a54f25e150d55aaa9cf6b", "TensorX", 1, #date(2026,12,15), #date(2026,12,15)},
+				{"a1936f86060c7ccc0f8bba8d7c5eb3af", "Analog Devices", 1, #date(2026,12,11), #date(2026,12,11)},
+				{"02a8dc4cf01fed584c6423f577c0b0d7", "Pulse", 1, #date(2026,8,31), #date(2026,8,31)},
+				{"bbe991a1b594ed7d73b4a0f43c407745", "BET", 1, #date(2026,10,6), #date(2026,10,6)},
+				{"2c4ce1a850f2ec4455dcd7c1794efc05", "Game Companies", 1, #date(2026,12,15), #date(2026,12,15)},
+				{"26f74940d542e06136bfe5768e18dfa3", "Henkel", 1, #date(2026,11,23), #date(2026,11,23)},
+				{"70cd71bd1ffcfdea593d147e409ef208", "Telnyx", 1, #date(2026,12,10), #date(2026,12,10)},
+				{"6ac5a749464c7aed1f4d90047418b579", "Kieran McKay Ltd", 1, #date(2026,7,14), #date(2026,7,14)},
+				{"25ee0c0c5392c0faf8d475917da10ba4", "Murphy", 3, #date(2026,9,15), #date(2026,9,15)},
+				{"f4f19535b36187228478f19b403ecf83", "Rockwell Financial Management Ltd", 1, #date(2026,10,16), #date(2026,10,16)},
+				{"8f41a6844d7b81af98d010e97d99d4da", "Elade Restaurants Ltd", 1, #date(2026,9,25), #date(2026,9,25)},
+				{"892fa77e3b7b4716d9007eaf7607d3d3", "T. Bourke & Co. Ltd.", 1, #date(2026,9,29), #date(2026,9,29)},
+				{"26794630b04f565641b4c9576677fa61", "2K", 1, #date(2026,12,15), #date(2026,12,15)},
+				{"412614904e7f03cfa1243c7deb6687c2", "Rentokil Initial", 1, #date(2026,7,1), #date(2026,7,1)},
+				{"1e9451afa8de4ec7272087866c07ad12", "TCS", 2, #date(2026,11,12), #date(2026,11,12)},
+				{"193692dbce103ecca1a19c5a4bd4b418", "snow technology", 1, #date(2026,11,23), #date(2026,11,23)},
+				{"24a6b2fadf303703fc7581132849e444", "Pro Rail Services (Ireland) Limited", 1, #date(2026,10,27), #date(2026,10,27)},
+				{"245821727c96cadea230c38a3773c584", "ODS Engineering", 1, #date(2026,11,9), #date(2026,11,9)}
+				})
+			in
+				Source

@@ -1,0 +1,7 @@
+relationship fact_company
+	fromColumn: fact_job_posting.company_key
+	toColumn: dim_company.company_key
+
+relationship fact_location
+	fromColumn: fact_job_posting.location_key
+	toColumn: dim_location.location_key

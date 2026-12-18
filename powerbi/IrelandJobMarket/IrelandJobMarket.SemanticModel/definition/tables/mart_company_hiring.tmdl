@@ -1,0 +1,98 @@
+table mart_company_hiring
+	lineageTag: f5264f51e9952d3508f2899248ddd4a7
+
+	column company_name
+		dataType: string
+		sourceColumn: company_name
+		summarizeBy: none
+
+	column postings
+		dataType: int64
+		formatString: 0
+		sourceColumn: postings
+		summarizeBy: none
+
+	column role_families
+		dataType: int64
+		formatString: 0
+		sourceColumn: role_families
+		summarizeBy: none
+
+	column first_posted
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: first_posted
+		summarizeBy: none
+
+	column last_posted
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: last_posted
+		summarizeBy: none
+
+	measure 'Company Postings' = SUM(mart_company_hiring[postings])
+		formatString: #,0
+
+	partition mart_company_hiring = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [company_name = text, postings = Int64.Type, role_families = Int64.Type, first_posted = date, last_posted = date], {
+				{"Logitech", 1, 1, #date(2026,12,8), #date(2026,12,8)},
+				{"eTeam", 1, 1, #date(2026,12,14), #date(2026,12,14)},
+				{"Trust In SODA", 1, 1, #date(2026,12,11), #date(2026,12,11)},
+				{"Ifac", 2, 1, #date(2026,9,11), #date(2026,9,11)},
+				{"Murphy International Ltd", 5, 1, #date(2026,9,16), #date(2026,9,16)},
+				{"Flynn Management & Contractor Ltd", 2, 1, #date(2026,9,18), #date(2026,9,18)},
+				{"Bright Motor Group", 1, 1, #date(2026,10,29), #date(2026,10,29)},
+				{"Redfaire", 2, 2, #date(2026,11,3), #date(2026,11,3)},
+				{"WiiGroup", 1, 1, #date(2026,1,22), #date(2026,1,22)},
+				{"Resilience Healthcare", 1, 1, #date(2026,4,30), #date(2026,4,30)},
+				{"KTA Limited", 1, 1, #date(2026,8,20), #date(2026,8,20)},
+				{"Bloomberg L.P", 1, 1, #date(2026,10,2), #date(2026,10,2)},
+				{"Murphy Geospatial, A Woolpert Company", 2, 1, #date(2026,11,17), #date(2026,11,17)},
+				{"Collen Construction Ltd", 1, 1, #date(2026,10,12), #date(2026,10,12)},
+				{"OpenText", 1, 1, #date(2026,12,16), #date(2026,12,16)},
+				{"Stantec", 1, 1, #date(2026,9,8), #date(2026,9,8)},
+				{"Lakeland Dairies", 1, 1, #date(2026,6,10), #date(2026,6,10)},
+				{"H W Anderson", 1, 1, #date(2026,10,2), #date(2026,10,2)},
+				{"Nernst Power", 1, 1, #date(2026,11,3), #date(2026,11,3)},
+				{"Perrett Laver", 1, 1, #date(2026,10,15), #date(2026,10,15)},
+				{"ABP Ireland", 1, 1, #date(2026,10,6), #date(2026,10,6)},
+				{"AIB", 1, 1, #date(2026,12,11), #date(2026,12,11)},
+				{"Northbridge Service Station Kilmallock Limited", 2, 1, #date(2026,5,19), #date(2026,5,19)},
+				{"Redfaire Ireland Ltd", 2, 2, #date(2026,11,4), #date(2026,11,4)},
+				{"Avonmore Electrical Co Ltd", 2, 1, #date(2026,10,13), #date(2026,10,13)},
+				{"Linesight", 1, 1, #date(2026,12,7), #date(2026,12,7)},
+				{"Dun & Bradstreet", 1, 1, #date(2026,12,9), #date(2026,12,9)},
+				{"(SCS) Shannon Coiled Springs Ltd", 1, 1, #date(2026,1,26), #date(2026,1,26)},
+				{"ASM International", 1, 1, #date(2026,11,16), #date(2026,11,16)},
+				{"Jobgether", 2, 2, #date(2026,12,11), #date(2026,12,14)},
+				{"Technological University Dublin", 1, 1, #date(2026,4,8), #date(2026,4,8)},
+				{"Identity Digital", 1, 1, #date(2026,9,15), #date(2026,9,15)},
+				{"MBA Engineers", 1, 1, #date(2026,9,21), #date(2026,9,21)},
+				{"CID Automation", 1, 1, #date(2026,10,5), #date(2026,10,5)},
+				{"ICON Strategic Solutions", 1, 1, #date(2026,12,8), #date(2026,12,8)},
+				{"KTA", 1, 1, #date(2026,8,20), #date(2026,8,20)},
+				{"Sani Ikos Group", 1, 1, #date(2026,9,8), #date(2026,9,8)},
+				{"TensorX", 1, 1, #date(2026,12,15), #date(2026,12,15)},
+				{"Analog Devices", 1, 1, #date(2026,12,11), #date(2026,12,11)},
+				{"Pulse", 1, 1, #date(2026,8,31), #date(2026,8,31)},
+				{"BET", 1, 1, #date(2026,10,6), #date(2026,10,6)},
+				{"Game Companies", 1, 1, #date(2026,12,15), #date(2026,12,15)},
+				{"Henkel", 1, 1, #date(2026,11,23), #date(2026,11,23)},
+				{"Telnyx", 1, 1, #date(2026,12,10), #date(2026,12,10)},
+				{"Kieran McKay Ltd", 1, 1, #date(2026,7,14), #date(2026,7,14)},
+				{"Murphy", 3, 1, #date(2026,9,15), #date(2026,9,15)},
+				{"Rockwell Financial Management Ltd", 1, 1, #date(2026,10,16), #date(2026,10,16)},
+				{"Elade Restaurants Ltd", 1, 1, #date(2026,9,25), #date(2026,9,25)},
+				{"T. Bourke & Co. Ltd.", 1, 1, #date(2026,9,29), #date(2026,9,29)},
+				{"2K", 1, 1, #date(2026,12,15), #date(2026,12,15)},
+				{"Rentokil Initial", 1, 1, #date(2026,7,1), #date(2026,7,1)},
+				{"TCS", 2, 1, #date(2026,11,12), #date(2026,11,12)},
+				{"snow technology", 1, 1, #date(2026,11,23), #date(2026,11,23)},
+				{"Pro Rail Services (Ireland) Limited", 1, 1, #date(2026,10,27), #date(2026,10,27)},
+				{"ODS Engineering", 1, 1, #date(2026,11,9), #date(2026,11,9)}
+				})
+			in
+				Source

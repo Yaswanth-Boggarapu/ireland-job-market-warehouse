@@ -1,0 +1,17 @@
+skill_name,match_pattern,skill_category
+Python,python,Programming
+SQL,sql,Data
+Machine Learning,machine learning,AI/ML
+Artificial Intelligence,artificial intelligence,AI/ML
+Data Engineering,data engineer,Data
+Data Science,data scien,Data
+Data Analytics,data analyst,Data
+Business Intelligence,business intelligence,Data
+Power BI,power bi,BI
+Snowflake,snowflake,Data Platform
+dbt,dbt,Data Platform
+GenAI,genai,AI/ML
+LLM,llm,AI/ML
+NLP,nlp,AI/ML
+Software Engineering,software engineer,Software
+Cloud,cloud,Cloud

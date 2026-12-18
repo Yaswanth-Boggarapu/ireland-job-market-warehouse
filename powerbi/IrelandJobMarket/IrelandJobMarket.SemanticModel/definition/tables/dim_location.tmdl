@@ -1,0 +1,32 @@
+table dim_location
+	lineageTag: 5e394663e6d726dd608926c875f9cfbc
+
+	column location_key
+		dataType: string
+		isHidden
+		sourceColumn: location_key
+		summarizeBy: none
+
+	column county
+		dataType: string
+		sourceColumn: county
+		summarizeBy: none
+
+	column postings_seen
+		dataType: int64
+		formatString: 0
+		sourceColumn: postings_seen
+		summarizeBy: none
+
+	partition dim_location = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [location_key = text, county = text, postings_seen = Int64.Type], {
+				{"09ef45a3371030c09e8497a2b562d5e0", "Limerick", 9},
+				{"16454bbf4101bc05e225e6e188014435", "Other / Ireland", 12},
+				{"515480b11092fefefb040a5c1f4ce00e", "Cork", 8},
+				{"71fab71dc7f27505c9850ab546ea653d", "Dublin", 41}
+				})
+			in
+				Source

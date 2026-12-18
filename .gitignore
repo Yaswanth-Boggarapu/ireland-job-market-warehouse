@@ -1,0 +1,9 @@
+target/
+dbt_packages/
+logs/
+warehouse.duckdb
+*.pbix
+exports/
+profiles.yml
+.user.yml
+powerbi/*.zip

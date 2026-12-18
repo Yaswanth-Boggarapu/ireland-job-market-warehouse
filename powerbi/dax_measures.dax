@@ -1,0 +1,12 @@
+Total Postings = SUM(fact_job_posting[posting_count])
+Companies Hiring = DISTINCTCOUNT(fact_job_posting[company_key])
+Early Career Postings = CALCULATE([Total Postings], fact_job_posting[seniority_band] = "Early career")
+Early Career Share % = DIVIDE([Early Career Postings], [Total Postings])
+Median Days Live = MEDIAN(fact_job_posting[days_live_at_scrape])
+Postings LY = CALCULATE([Total Postings], SAMEPERIODLASTYEAR('Date'[Date]))
+Postings 4W Rolling Avg =
+  AVERAGEX(DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -28, DAY), [Total Postings])
+Skill Share % = DIVIDE(SUM(mart_skill_demand[postings_mentioning]), [Total Postings])
+Top Role Family =
+  VAR t = TOPN(1, VALUES(fact_job_posting[role_family]), [Total Postings])
+  RETURN CONCATENATEX(t, fact_job_posting[role_family], ", ")

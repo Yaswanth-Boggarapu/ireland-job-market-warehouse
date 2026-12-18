@@ -1,0 +1,44 @@
+table mart_skill_demand
+	lineageTag: 4aeab680d28350616b98a65e1b8bad44
+
+	column skill_name
+		dataType: string
+		sourceColumn: skill_name
+		summarizeBy: none
+
+	column skill_category
+		dataType: string
+		sourceColumn: skill_category
+		summarizeBy: none
+
+	column postings_mentioning
+		dataType: int64
+		formatString: 0
+		sourceColumn: postings_mentioning
+		summarizeBy: none
+
+	column pct_of_postings
+		dataType: double
+		formatString: 0.0
+		sourceColumn: pct_of_postings
+		summarizeBy: none
+
+	measure 'Skill Postings' = SUM(mart_skill_demand[postings_mentioning])
+		formatString: #,0
+
+	measure 'Skill Share %' = DIVIDE(SUM(mart_skill_demand[postings_mentioning]), CALCULATE(SUM(fact_job_posting[posting_count]), ALL(fact_job_posting)))
+		formatString: 0.0%
+
+	partition mart_skill_demand = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [skill_name = text, skill_category = text, postings_mentioning = Int64.Type, pct_of_postings = number], {
+				{"Data Science", "Data", 3, 4.3},
+				{"Machine Learning", "AI/ML", 1, 1.4},
+				{"Artificial Intelligence", "AI/ML", 2, 2.9},
+				{"Software Engineering", "Software", 1, 1.4},
+				{"Data Analytics", "Data", 7, 10.0}
+				})
+			in
+				Source

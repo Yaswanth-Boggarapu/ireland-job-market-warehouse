@@ -1,0 +1,12 @@
+model Model
+	culture: en-IE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures: true
+	sourceQueryCulture: en-IE
+
+ref table fact_job_posting
+ref table dim_company
+ref table dim_location
+ref table mart_skill_demand
+ref table mart_company_hiring
+ref table mart_role_demand_weekly

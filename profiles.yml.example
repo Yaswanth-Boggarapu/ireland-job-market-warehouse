@@ -1,0 +1,19 @@
+# Copy to ~/.dbt/profiles.yml . Local dev needs no account; snowflake target is ready for a free trial.
+ireland_job_market:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      schema: main
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      database: JOB_MARKET
+      warehouse: TRANSFORMING_WH
+      schema: DBT_YASWANTH
+      threads: 4

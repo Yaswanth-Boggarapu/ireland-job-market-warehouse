@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: stg_job_postings
+    description: Cleaned scanner postings, one row per scraped posting.
+    columns:
+      - {name: posting_id, tests: [unique, not_null]}
+      - {name: title, tests: [not_null]}
+      - {name: county, tests: [{accepted_values: {arguments: {values: [Dublin, Cork, Galway, Limerick, Waterford, Kildare, Remote, 'Other / Ireland']}}}]}
+  - name: fact_job_posting
+    description: Grain is one deduplicated job posting.
+    columns:
+      - {name: posting_id, tests: [unique, not_null]}
+      - {name: company_key, tests: [{relationships: {arguments: {to: ref('dim_company'), field: company_key}}}]}
+      - {name: location_key, tests: [{relationships: {arguments: {to: ref('dim_location'), field: location_key}}}]}
+      - {name: role_family, tests: [{accepted_values: {arguments: {values: ['AI/ML Engineering', Data Engineering, Data Science, 'Data Analytics / BI', 'Software Engineering', Other]}}}]}
+  - name: mart_skill_demand
+    columns:
+      - {name: skill_name, tests: [unique, not_null]}
+      - {name: postings_mentioning, tests: [not_null]}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "1003012fc030ffbd8867",
+  "position": {
+    "x": 800,
+    "y": 20,
+    "z": 0,
+    "height": 680,
+    "width": 460,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_skill_demand"
+                    }
+                  },
+                  "Property": "skill_name"
+                }
+              },
+              "queryRef": "mart_skill_demand.skill_name",
+              "nativeQueryRef": "skill_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_skill_demand"
+                    }
+                  },
+                  "Property": "skill_category"
+                }
+              },
+              "queryRef": "mart_skill_demand.skill_category",
+              "nativeQueryRef": "skill_category",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_skill_demand"
+                    }
+                  },
+                  "Property": "postings_mentioning"
+                }
+              },
+              "queryRef": "mart_skill_demand.postings_mentioning",
+              "nativeQueryRef": "postings_mentioning",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_skill_demand"
+                    }
+                  },
+                  "Property": "pct_of_postings"
+                }
+              },
+              "queryRef": "mart_skill_demand.pct_of_postings",
+              "nativeQueryRef": "pct_of_postings",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "mart_skill_demand"
+                  }
+                },
+                "Property": "postings_mentioning"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Skill Demand Detail'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
